@@ -124,5 +124,5 @@ for i, (name, lo) in enumerate((("[0,1]", 0.), ("[-1,1]", -1.))):
         acc += e**2; mx = np.maximum(mx, e)
     rms = np.sqrt(acc/T); R["round"][name] = {"rms": rms.tolist(), "max": mx.tolist(), "pred": pred[name].tolist()}
     ax.loglog(ns, pred[name], LS[i], color=C[i], label=f"Predicted, ${name}$"); ax.loglog(ns, rms, MK[i], color=C[i], ms=3.5, label=f"Measured, ${name}$")
-ax.set_xlabel("Number of terms $n$"); ax.set_ylabel("RMS backward error / $u$"); ax.set_ylim(.1, 1e6); ax.legend(loc="upper left", ncol=2, columnspacing=1); save(fig, "fig_round.pdf")
+ax.set_xlabel("Number of terms $n$"); ax.set_ylabel("RMS backward error / $u$"); ax.set_ylim(.1, 1e9); ax.legend(loc="upper left", ncol=2, columnspacing=1); save(fig, "fig_round.pdf")
 json.dump(R, open("results.json", "w"), indent=1)
